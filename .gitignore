@@ -1,0 +1,37 @@
+# Local environment and secrets. Keep the safe template in version control.
+/.env
+/.env.*
+!/.env.example
+
+# Dependencies and generated frontend assets
+/vendor/
+/node_modules/
+/public/build/
+/public/fonts-manifest.dev.json
+/public/hot
+/public/storage
+
+# Laravel runtime files
+/bootstrap/cache/*.php
+/storage/*.key
+/storage/logs/*.log
+/storage/pail
+
+# Test and tooling artifacts
+/.phpunit.result.cache
+/.phpunit.cache/
+/.phpactor.json
+/_ide_helper.php
+/auth.json
+/.codex/
+/.cursor/
+/.idea/
+/.nova/
+/.vscode/
+/.zed/
+
+# OS files
+.DS_Store
+Thumbs.db
+Homestead.json
+Homestead.yaml

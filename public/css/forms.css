@@ -1,0 +1,284 @@
+/* ==========================================================================
+   Contact and quote form.
+   ========================================================================== */
+
+.enquiry {
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+  --focus: var(--blue-600);
+}
+
+/* ".enquiry" prefix beats the ".section--navy h3 { color: #fff }" rule from base.css */
+.enquiry .enquiry__title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.enquiry__title:focus {
+  outline: none;
+}
+
+.enquiry__form {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+/* Mode switch: general enquiry / quote request */
+.enquiry__modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin: 0;
+  padding: 4px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--blue-50);
+}
+
+.enquiry__mode {
+  position: relative;
+  cursor: pointer;
+}
+
+.enquiry__mode input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.enquiry__mode span {
+  display: block;
+  padding: 0.7rem 0.5rem;
+  border-radius: 9px;
+  text-align: center;
+  font: 700 0.9375rem var(--font-display);
+  color: var(--muted);
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    box-shadow 0.2s;
+}
+
+.enquiry__mode input:checked + span {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.enquiry__mode input:focus-visible + span {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.enquiry__grid {
+  display: grid;
+  gap: 1.1rem;
+}
+
+@media (min-width: 640px) {
+  .enquiry__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .field--wide {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Fields */
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+  align-content: start;
+}
+
+.field__label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font: 700 0.9063rem var(--font-display);
+  color: var(--ink);
+}
+
+.field__hint {
+  font: 500 0.8125rem var(--font-body);
+  color: var(--muted);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.7rem 0.9rem;
+  border: 1.5px solid #c8d3e8;
+  border-radius: var(--radius-md);
+  background: #fff;
+  color: var(--ink);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.field textarea {
+  min-height: 140px;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.field select {
+  appearance: none;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23566783' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #7b8aa5;
+}
+
+.field input:hover,
+.field select:hover,
+.field textarea:hover {
+  border-color: #9fb2d6;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--blue-600);
+  box-shadow: 0 0 0 4px rgba(47, 107, 255, 0.2);
+}
+
+.field input[aria-invalid="true"],
+.field select[aria-invalid="true"],
+.field textarea[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.field input[aria-invalid="true"]:focus,
+.field select[aria-invalid="true"]:focus,
+.field textarea[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 4px rgba(196, 38, 43, 0.18);
+}
+
+.field__error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  color: var(--danger);
+}
+
+.field__error svg {
+  flex: none;
+  margin-top: 0.2rem;
+}
+
+/* Server / network error banner */
+
+.enquiry__alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid #f1b8ba;
+  border-radius: var(--radius-md);
+  background: #fdf0f0;
+  font-size: 0.9375rem;
+  color: #7d1a1d;
+}
+
+.enquiry__alert svg {
+  flex: none;
+  margin-top: 0.15rem;
+  color: var(--danger);
+}
+
+.enquiry__alert a {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.enquiry__alert-title {
+  font: 800 0.9688rem var(--font-display);
+}
+
+.enquiry__noscript {
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius-md);
+  background: var(--blue-50);
+  font-size: 0.9375rem;
+}
+
+.enquiry__noscript a {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* Honeypot: hidden from people, tempting to bots */
+.enquiry__hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.enquiry__submit {
+  width: 100%;
+}
+
+.enquiry__submit-idle,
+.enquiry__submit-busy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.enquiry__privacy {
+  margin-top: -0.25rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+/* Success state */
+
+.enquiry__success {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  padding-block: 1rem;
+}
+
+.enquiry__success:focus {
+  outline: none;
+}
+
+.enquiry__success-icon {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  background: #dff6ec;
+  color: var(--success);
+}
+
+.enquiry .enquiry__success-title {
+  font-size: 1.625rem;
+  font-weight: 800;
+  color: var(--ink);
+}
