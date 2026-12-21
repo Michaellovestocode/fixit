@@ -1,6 +1,6 @@
-@props(['variant' => null, 'image' => null, 'alt' => '', 'width' => 900, 'height' => 1200, 'loading' => 'lazy'])
+@props(['variant' => null, 'image' => null, 'alt' => '', 'width' => 900, 'height' => 1200, 'loading' => 'lazy', 'position' => 'center'])
 @if ($image)
-    <img class="project-visual__image" src="{{ asset($image) }}" width="{{ $width }}" height="{{ $height }}" loading="{{ $loading }}" decoding="async" alt="{{ $alt }}">
+    <img class="project-visual__image" src="{{ asset($image) }}" width="{{ $width }}" height="{{ $height }}" loading="{{ $loading }}" decoding="async" style="object-position: {{ $position }}" alt="{{ $alt }}">
 @else
 {{-- Decorative interface illustration used on project cards. --}}
 <svg viewBox="0 0 400 260" aria-hidden="true" focusable="false">

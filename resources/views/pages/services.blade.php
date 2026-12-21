@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'What We Do')
-@section('description', 'Innovative software solutions and reliable computer repair services for individuals and businesses.')
+@section('title', 'Services')
+@section('description', 'Careful computer repairs, IT support, websites, mobile apps and workflow automation from one independent team.')
 @section('page', 'services')
 
 @php
@@ -12,8 +12,8 @@
             'number' => '01',
             'title' => 'Computer Repairs & Technical Support',
             'description' => 'We provide dependable computer and laptop repair services, helping individuals and businesses keep their devices running smoothly through professional diagnostics, maintenance, and hardware solutions.',
-            'image' => 'images/home/computer-repair.webp',
-            'image_alt' => 'Technician carefully repairing a computer at a workbench',
+            'image' => 'images/home/repair-soldering.webp',
+            'image_alt' => 'Technician soldering a circuit board during computer repair',
             'image_label' => 'Careful diagnostics. Dependable repairs.',
             'services' => [
                 ['title' => 'Laptop Repairs', 'icon' => 'wrench', 'route' => 'computer-repair-it-support'],
@@ -54,7 +54,7 @@
         '@context' => 'https://schema.org',
         '@type' => 'CollectionPage',
         'name' => 'What We Do',
-        'description' => 'Innovative software solutions and dependable computer repair services.',
+        'description' => 'Computer repairs, IT support, websites, mobile apps and workflow automation from one independent team.',
         'mainEntity' => [
             '@type' => 'ItemList',
             'itemListElement' => array_map(fn ($category) => [
@@ -85,6 +85,7 @@
                     <x-ui.enquiry-button variant="outline-light" size="lg">Get in Touch</x-ui.enquiry-button>
                 </div>
             </div>
+            <x-sections.hero-visual />
         </div>
     </section>
 

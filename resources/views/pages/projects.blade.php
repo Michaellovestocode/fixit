@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Projects')
-@section('description', 'Explore Decipher Mo Joint computer repair services and project concepts across web development, mobile applications, and business automation.')
+@section('description', 'Browse selected live website projects and clearly labeled concepts across web, mobile, computer repair and workflow automation.')
 @section('page', 'projects')
 
 @php
@@ -18,7 +18,7 @@
         '@context' => 'https://schema.org',
         '@type' => 'CollectionPage',
         'name' => 'Projects',
-        'description' => 'Computer repair services and project concepts from Decipher Mo Joint across web, mobile, and automation.',
+        'description' => 'Selected live website projects and clearly labeled concepts across web, mobile, computer repair and workflow automation.',
         'mainEntity' => [
             '@type' => 'ItemList',
             'itemListElement' => array_map(fn ($project) => [
@@ -34,7 +34,7 @@
         <div class="container">
             <p class="projects-page__eyebrow">SELECTED WORK & CONCEPTS</p>
             <h1 id="projects-page-title">Projects</h1>
-            <p>Ideas shaped around real work. Explore our computer repair specialty alongside concepts across web, mobile, and automation.</p>
+            <p>Explore selected websites alongside project concepts across web, mobile, computer repair and automation.</p>
         </div>
     </section>
 

@@ -6,9 +6,9 @@
     <section id="about" class="home-showcase section" aria-labelledby="showcase-title">
         <div class="container">
             <header class="home-showcase__heading">
-                <p class="home-showcase__eyebrow">Featured project concept</p>
+                <p class="home-showcase__eyebrow">Featured service</p>
                 <h2 id="showcase-title">{{ $featuredProject['title'] }}</h2>
-                <p>Concept by {{ $site->name() }}</p>
+                <p>Repair and IT support</p>
             </header>
 
             <figure class="home-showcase__frame">
@@ -19,7 +19,7 @@
             </figure>
 
             <a class="home-showcase__video-link" href="{{ route('projects.index') }}">
-                Explore all project concepts <x-ui.icon name="chevron-right" :size="15" />
+                Explore all projects <x-ui.icon name="chevron-right" :size="15" />
             </a>
 
             <div class="home-showcase__details">

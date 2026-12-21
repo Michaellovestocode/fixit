@@ -1,7 +1,7 @@
 @props(['project'])
 <article class="project-card">
     <div class="project-card__visual">
-        <x-cards.project-visual :variant="$project['visual']" />
+        <x-cards.project-visual :variant="$project['visual']" :image="$project['image'] ?? null" :alt="$project['image_alt'] ?? ''" :width="$project['image_width'] ?? 900" :height="$project['image_height'] ?? 1200" :position="$project['image_position'] ?? 'center'" />
         @if (! empty($project['sample']))
             <span class="project-card__badge">Sample project</span>
         @endif

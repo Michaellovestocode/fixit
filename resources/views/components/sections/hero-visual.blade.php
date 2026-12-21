@@ -1,6 +1,6 @@
 @php
     $heroImages = [
-        ['title' => 'Computer repair', 'caption' => 'Careful laptop and desktop repair', 'image' => 'images/home/computer-repair.webp', 'alt' => 'Technician repairing internal computer hardware at a workbench', 'width' => 900, 'height' => 675, 'shape' => 'landscape'],
+        ['title' => 'Computer repair', 'caption' => 'Careful laptop and desktop repair', 'image' => 'images/home/repair-internals.webp', 'alt' => 'Technician repairing internal computer hardware at a workbench', 'width' => 900, 'height' => 675, 'shape' => 'landscape'],
         ['title' => 'IT support', 'caption' => 'Reliable systems and network support', 'image' => 'images/home/it-support.webp', 'alt' => 'Rows of server racks and network equipment in a data center', 'width' => 900, 'height' => 1200, 'shape' => 'portrait'],
         ['title' => 'Web design', 'caption' => 'Thoughtful websites for real work', 'image' => 'images/home/web-design.webp', 'alt' => 'Professional working at a laptop in a bright office', 'width' => 900, 'height' => 900, 'shape' => 'square'],
         ['title' => 'Mobile apps', 'caption' => 'Clear, useful mobile experiences', 'image' => 'images/home/mobile-apps.webp', 'alt' => 'Hand holding a smartphone mockup for a mobile app concept', 'width' => 900, 'height' => 1200, 'shape' => 'portrait'],

@@ -11,7 +11,7 @@
             @if ($ctaProject)
                 <div class="home-contact__visual" aria-hidden="true">
                     <x-cards.project-visual :variant="$ctaProject['visual']" image="images/home/technology-people.webp" alt="" :width="900" :height="1200" loading="lazy" />
-                    <span>{{ $ctaProject['category'] }} concept preview</span>
+                    <span>Talk to us</span>
                 </div>
             @endif
         </div>

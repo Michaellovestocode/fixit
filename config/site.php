@@ -17,7 +17,7 @@ return [
     'legal_name' => env('SITE_LEGAL_NAME'),
 
     'tagline' => 'Complete technology solutions, from fixing computers to building digital products and automating businesses.',
-    'description' => 'Computer repair and IT support, web design and development, mobile apps, and business automation. Complete technology solutions for individuals, startups and businesses in the United States and worldwide.',
+    'description' => 'Computer repair, IT support, websites, mobile apps and workflow automation from one independent team. Request a quote today.',
 
     'contact' => [
         'email' => env('SITE_EMAIL'),
