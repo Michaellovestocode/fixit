@@ -374,6 +374,8 @@
       }
 
       setSending(true);
+      const controller = new AbortController();
+      const requestTimeout = window.setTimeout(() => controller.abort(), 30000);
       try {
         const response = await fetch(form.action, {
           method: "POST",
@@ -383,19 +385,24 @@
             "X-Requested-With": "XMLHttpRequest",
           },
           body: JSON.stringify(payload),
+          signal: controller.signal,
         });
         const body = await response.json().catch(() => ({}));
 
-        if (response.ok) {
+        if (response.ok && body.ok === true) {
           showSuccess(v.email, sentMode, v.service);
+          window.alert("Your message was sent successfully. We'll get back to you soon.");
         } else if (response.status === 422 && body.errors) {
           showErrors(body.errors);
         } else {
           showAlert(body.message || "Something went wrong while sending your message. Please try again.");
         }
       } catch (error) {
-        showAlert("We couldn't reach the server. Check your connection and try again.");
+        showAlert(error.name === "AbortError"
+          ? "Sending took too long. Check your inbox before trying again, as your message may still have been sent."
+          : "We couldn't reach the server. Check your connection and try again.");
       } finally {
+        window.clearTimeout(requestTimeout);
         setSending(false);
       }
     });
