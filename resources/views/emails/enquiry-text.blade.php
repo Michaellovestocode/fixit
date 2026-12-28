@@ -5,10 +5,10 @@ Name: {!! $enquiry['name'] !!}
 Email: {!! $enquiry['email'] !!}
 Phone: {!! $enquiry['phone'] !== '' ? $enquiry['phone'] : 'Not provided' !!}
 Service: {!! $serviceLabel !!}
-@if ($enquiry['device_type'] !== '')
+@if (($enquiry['device_type'] ?? '') !== '')
 Device: {!! $enquiry['device_type'] !!}
 @endif
-@if ($enquiry['device_model'] !== '')
+@if (($enquiry['device_model'] ?? '') !== '')
 Make and model: {!! $enquiry['device_model'] !!}
 @endif
 @if ($enquiry['mode'] === 'quote')

@@ -10,10 +10,10 @@
         <tr><td style="color:#566783;"><strong>Email</strong></td><td>{{ $enquiry['email'] }}</td></tr>
         <tr><td style="color:#566783;"><strong>Phone</strong></td><td>{{ $enquiry['phone'] !== '' ? $enquiry['phone'] : 'Not provided' }}</td></tr>
         <tr><td style="color:#566783;"><strong>Service</strong></td><td>{{ $serviceLabel }}</td></tr>
-        @if ($enquiry['device_type'] !== '')
+        @if (($enquiry['device_type'] ?? '') !== '')
             <tr><td style="color:#566783;"><strong>Device</strong></td><td>{{ $enquiry['device_type'] }}</td></tr>
         @endif
-        @if ($enquiry['device_model'] !== '')
+        @if (($enquiry['device_model'] ?? '') !== '')
             <tr><td style="color:#566783;"><strong>Make and model</strong></td><td>{{ $enquiry['device_model'] }}</td></tr>
         @endif
         @if ($enquiry['mode'] === 'quote')
