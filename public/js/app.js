@@ -148,6 +148,8 @@
 
     const main = $("[data-enquiry-main]", root);
     const success = $("[data-enquiry-success]", root);
+    const successToast = $("[data-success-toast]", root);
+    const toastTitle = $("[data-toast-title]", successToast);
     const form = $("[data-enquiry-form]", root);
     const title = $("[data-form-title]", root);
     const alertBox = $("[data-form-alert]", root);
@@ -167,6 +169,7 @@
 
     let mode = "enquiry";
     let sending = false;
+    let successToastTimeout;
 
     function updateFormCopy() {
       const quote = mode === "quote";
@@ -325,12 +328,16 @@
       submitBusy.hidden = !state;
     }
 
-    function showSuccess(email, sentMode, sentService) {
-      $("[data-success-title]", success).textContent = sentMode === "quote"
+    function successTitle(sentMode, sentService) {
+      return sentMode === "quote"
         ? "Quote request sent"
         : sentService === "computer-repair-it-support"
           ? "Repair request sent"
           : "Message sent";
+    }
+
+    function showSuccess(email, sentMode, sentService) {
+      $("[data-success-title]", success).textContent = successTitle(sentMode, sentService);
       $("[data-success-email]", success).textContent = email;
 
       form.reset();
@@ -342,6 +349,15 @@
       main.hidden = true;
       success.hidden = false;
       success.focus();
+    }
+
+    function showSuccessToast(sentMode, sentService) {
+      toastTitle.textContent = successTitle(sentMode, sentService);
+      successToast.hidden = false;
+      window.clearTimeout(successToastTimeout);
+      successToastTimeout = window.setTimeout(() => {
+        successToast.hidden = true;
+      }, 7000);
     }
 
     function showForm() {
@@ -391,7 +407,7 @@
 
         if (response.ok && body.ok === true) {
           showSuccess(v.email, sentMode, v.service);
-          window.alert("Your message was sent successfully. We'll get back to you soon.");
+          showSuccessToast(sentMode, v.service);
         } else if (response.status === 422 && body.errors) {
           showErrors(body.errors);
         } else {
@@ -421,6 +437,10 @@
     syncRepairFields();
 
     radios.forEach((radio) => radio.addEventListener("change", () => setMode(radio.value)));
+    $("[data-toast-dismiss]", successToast).addEventListener("click", () => {
+      successToast.hidden = true;
+      window.clearTimeout(successToastTimeout);
+    });
     $("[data-send-another]", root).addEventListener("click", () => {
       showForm();
       title.focus({ preventScroll: true });

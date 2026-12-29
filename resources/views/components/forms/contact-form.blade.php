@@ -133,4 +133,13 @@
         </p>
         <button type="button" class="btn btn--outline" data-send-another>Send another message</button>
     </div>
+
+    <div class="enquiry__toast" role="status" aria-live="polite" aria-atomic="true" data-success-toast hidden>
+        <span class="enquiry__toast-icon"><x-ui.icon name="circle-check" :size="22" /></span>
+        <div class="enquiry__toast-copy">
+            <p class="enquiry__toast-title" data-toast-title>Message sent</p>
+            <p>Thanks for reaching out. We&rsquo;ll get back to you soon.</p>
+        </div>
+        <button type="button" class="enquiry__toast-dismiss" data-toast-dismiss aria-label="Dismiss notification">&times;</button>
+    </div>
 </div>
